@@ -1,5 +1,16 @@
 [
  {
+  "id": "c3jHBAxT",
+  "t": "Dash Cam 4K UHD Recording Car Camera DVR Night Vision Video Recorder",
+  "c": "car",
+  "p": 165.69,
+  "o": 371.09,
+  "r": 4.6,
+  "s": 4186,
+  "img": "img/c3jHBAxT.jpg",
+  "time": "2026-12-07T18:17:42+00:00"
+ },
+ {
   "id": "c3dZZygH",
   "t": "Baseus Security S1 Lite מצלמה סולארית אלחוטית חיצונית מתח רציף 2K רזולוציה",
   "c": "gadgets",
@@ -867,16 +878,5 @@
   "s": 4110,
   "img": "img/c3PVtoF7.jpg",
   "time": "2026-11-23T18:19:37+00:00"
- },
- {
-  "id": "c3ZDqgMH",
-  "t": "מנורת שקיעה LED RGB, מיני USB מקרן אור שלט רחוק עבור צילום ליד המיטה בבית",
-  "c": "gadgets",
-  "p": 30.99,
-  "o": 67.76,
-  "r": 4.9,
-  "s": 1832,
-  "img": "img/c3ZDqgMH.jpg",
-  "time": "2026-11-23T18:17:59+00:00"
  }
 ]
