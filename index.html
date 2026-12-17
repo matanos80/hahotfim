@@ -173,7 +173,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 </header>
 
 <main id="top">
-  <section class="sale" id="saleBanner" aria-label="מבצע פעיל">
+  <section class="sale" id="saleBanner" hidden aria-label="מבצע פעיל">
     <div class="wrap">
       <span class="tag">מבצע פעיל</span>
       <div>
@@ -299,8 +299,11 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 <script>
 (function(){
   var L = "https://s.click.aliexpress.com/e/_";
-  var SALE = {until:new Date("2026-11-18T23:59:59+02:00"), codes:[["IL01",6,45],["IL02",16,92],["IL03",26,145],["IL09",40,225],["IL11",51,270],["IL06",63,375],["IL12",115,675],["IL13",190,"1,100"]]};
-  var CATS = [["all","🔥 הכל"],["car","🚗 רכב"],["audio","🎧 אוזניות ושעונים"],["gadgets","📱 גאדג'טים וטלפונים"],["gaming","🎮 גיימינג ומחשבים"],["tools","🔧 כלי עבודה"],["kitchen","🍳 מטבח"],["home","🏠 בית ותאורה"],["pets","🐶 חיות מחמד"],["kids","🧸 ילדים וצעצועים"],["beauty","💄 טיפוח ובריאות"],["fashion","👕 אופנה ותיקים"],["outdoor","🏕️ ספורט וטיולים"]];
+  // קודי הנחה: נטענים מ-coupons.json באתר. אם אין קובץ או שהתוקף עבר, הפס לא מוצג
+  var SALE = {until:new Date(0), codes:[]};
+  var CATS = [["all","🔥 הכל"],["מטבח","🍳 מטבח"],["בית","🏠 בית"],["ניקיון","🧽 ניקיון"],["אמבטיה","🛁 אמבטיה"],["תאורה","💡 תאורה"],["גינה","🌱 גינה"],["ילדים","🧸 ילדים"],["חיות","🐶 חיות"],["רכב","🚗 רכב"],["תיירות_וטיולים","✈️ תיירות וטיולים"],["אופנה","👕 אופנה"],["טיפוח","💄 טיפוח"],["ספורט","🏃 ספורט"],["גיימינג","🎮 גיימינג"],["אודיו","🎧 אודיו"],["טלפונים","📱 טלפונים"],["מחשבים","💻 מחשבים"],["צילום","📷 צילום"],["שעונים_חכמים","⌚ שעונים חכמים"],["אבטחה","🔒 אבטחה"],["משרד","🗂️ משרד"],["כלי_עבודה","🔧 כלי עבודה"],["גאדגטים","✨ גאדגטים"],["שונות","📦 שונות"]];
+  // קטגוריות ישנות (לפני התגיות) -> התגיות החדשות של הבוט
+  var OLD = {car:"רכב",kids:"ילדים",pets:"חיות",beauty:"טיפוח",kitchen:"מטבח",fashion:"אופנה",outdoor:"ספורט",gaming:"גיימינג",audio:"אודיו",tools:"כלי_עבודה",gadgets:"גאדגטים",home:"בית",creator:"צילום"};
   // דילים שפורסמו בערוץ (מחיר בזמן הפרסום, נובמבר 2026). id = קוד הקישור = שם קובץ התמונה
   var P = [
     {id:"c2wm7ik3", t:"WORX WX242 מברג חשמלי אלחוטי חכם עם סט ביטים", c:"tools", p:161.69, o:367.48, r:4.9, s:4925},
@@ -320,7 +323,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
   ];
   var hotIds = [];
   function prep(){
-    P.forEach(function(x){ x.off = Math.round((1 - x.p / x.o) * 100); x.save = Math.round((x.o - x.p) * 100) / 100; if (!x.img) x.img = x.id + ".jpg"; });
+    P.forEach(function(x){ if (OLD[x.c]) x.c = OLD[x.c]; x.off = Math.round((1 - x.p / x.o) * 100); x.save = Math.round((x.o - x.p) * 100) / 100; if (!x.img) x.img = x.id + ".jpg"; });
     hotIds = P.slice().sort(function(a,b){return (b.s||0)-(a.s||0);}).slice(0,4).map(function(x){return x.id;});
   }
   prep();
@@ -393,6 +396,15 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
     document.getElementById("t-s").textContent = pad(s%60);
     return true;
   }
+  fetch("coupons.json?v=" + Date.now()).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    if (!d || !d.codes || !d.codes.length) return;
+    SALE = {until:new Date(d.until), codes:d.codes};
+    if (d.title) banner.querySelector("h2").textContent = d.title;
+    if (d.note) banner.querySelector("p").textContent = d.note;
+    banner.hidden = false;
+    startSale();
+  }).catch(function(){});
+  function startSale(){
   if (tick()) {
     setInterval(tick, 1000);
     var codes = document.getElementById("codes");
@@ -410,6 +422,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
       function fallback(){ var r = document.createRange(); r.selectNodeContents(b.querySelector("b")); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); sp.textContent = "סמנו והעתיקו"; }
       try { navigator.clipboard.writeText(code).then(ok, fallback); } catch(err) { fallback(); }
     });
+  }
   }
 
   var root = document.documentElement, KEY = "hahotfim-a11y", pref = {fs:1, hc:false, ul:false};
