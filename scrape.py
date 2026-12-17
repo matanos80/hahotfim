@@ -33,6 +33,12 @@ CATS = [
 ]
 
 
+# המרה מהקטגוריות הישנות לתגיות של הבוט (למוצרים בלי תגית בפוסט)
+OLD2NEW = {"car": "רכב", "kids": "ילדים", "pets": "חיות", "beauty": "טיפוח", "kitchen": "מטבח",
+           "fashion": "אופנה", "outdoor": "ספורט", "gaming": "גיימינג", "audio": "אודיו",
+           "tools": "כלי_עבודה", "gadgets": "גאדגטים", "home": "בית"}
+
+
 # מוצרים שלא מציגים באתר (משעממים / לא בטרנד)
 BORING = ["סוכר", "cgm", "glucose", "ליל כל הקדושים", "חג המולד", "halloween", "christmas", "קוספליי", "cosplay",
           "פסלון", "figurine", "פרווה", "antenna", "nanovna", "analyzer", "anslyzer", "כיסוי", "case", "סוללת",
@@ -85,12 +91,14 @@ def parse(page):
         title = next((l for l in lines if "₪" not in l and not l.startswith(("🔥", "🖤"))), "")
         if not title:
             continue
+        tagm = re.search(r"#([^\s#]+)\s+#פרסום", t)   # התגית שהבוט שם בפוסט (#מטבח, #רכב...)
         rating = re.search(r"דירוג ([\d.]+)", t)
         sold = re.search(r"📦 ([\d,]+)\+", t)
         items.append({
             "id": link.group(1),
             "t": title[:110],
             "c": category(title),
+            "tag": tagm.group(1) if tagm else None,
             "p": num(price.group(1)),
             "o": num(price.group(2)),
             "r": float(rating.group(1)) if rating else None,
@@ -137,7 +145,7 @@ def main():
         merged[x["id"]] = x
 
     for x in merged.values():
-        x["c"] = category(x["t"])
+        x["c"] = x.get("tag") or OLD2NEW.get(category(x["t"]), "בית")
     merged = {k: x for k, x in merged.items() if not boring(x["t"])}
 
     items = sorted(merged.values(), key=lambda x: x.get("time", ""), reverse=True)[:MAX_ITEMS]
