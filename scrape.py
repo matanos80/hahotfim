@@ -8,7 +8,7 @@ import requests
 
 CHANNEL = "Hahotfim"
 PAGES = 4            # כמה עמודים אחורה לקרוא בערוץ (בערך 20 הודעות לעמוד)
-MAX_ITEMS = 80       # כמה מוצרים לשמור באתר
+MAX_ITEMS = 1000     # כמה מוצרים לשמור באתר - מצטברים ולא נמחקים
 OUT = "products.json"
 IMG_DIR = "img"
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; hahotfim-site/1.0)"}
