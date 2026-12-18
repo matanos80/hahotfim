@@ -91,7 +91,7 @@ def parse(page):
         title = next((l for l in lines if "₪" not in l and not l.startswith(("🔥", "🖤"))), "")
         if not title:
             continue
-        tagm = re.search(r"#([^\s#]+)\s+#פרסום", t)   # התגית שהבוט שם בפוסט (#מטבח, #רכב...)
+        tagm = re.search(r"#([^\s#@]+)@Hahotfim", t) or re.search(r"#([^\s#]+)\s+#פרסום", t)   # התגית שהבוט שם בפוסט (#מטבח, #רכב...)
         rating = re.search(r"דירוג ([\d.]+)", t)
         sold = re.search(r"📦 ([\d,]+)\+", t)
         items.append({
